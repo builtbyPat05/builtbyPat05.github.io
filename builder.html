@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="detail.css?v=20260930-space">
 <link rel="stylesheet" href="icons.css?v=1">
 <link rel="stylesheet" href="project.css?v=20261103">
+<style>.project-highlights{padding-left:1.25rem;margin:1.25rem 0 1.75rem}.project-highlights li{margin:0 0 1rem;line-height:1.65}.project-highlights strong{color:#f4f4f4}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,77 +30,10 @@
 <p class="kicker">Builder / Patrick Taylor</p>
 <h1>Ideas into useful things.</h1>
 <p class="lede">I build around problems I understand firsthand, and use experiments and testing to evaluate the results.</p>
-<section class="case" id="creator-dashboard">
-<h2>PatsMemoir Creator Analytics</h2>
-<div>
-<p class="project-status">Deployed on Vercel · Connected analytics</p>
-<a href="https://creator-dashboard-roan.vercel.app/" target="_blank" rel="noopener noreferrer">Open current live dashboard <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M6 18 18 6M6 6h12v12"/>
-</svg>
-</a>
-<a href="https://github.com/builtbyPat05/patsmemoir-creator-analytics">View the repository <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M6 18 18 6M6 6h12v12"/>
-</svg>
-</a>
-<figure class="project-preview">
-<img src="assets/creator-dashboard.png" width="1280" height="720" alt="PatsMemoir dashboard with YouTube and TikTok metrics, reporting controls, and platform summaries." loading="lazy">
-<figcaption>Connected YouTube and TikTok analytics. Snapshot from November 2026.</figcaption>
-</figure>
-<h3>The problem</h3>
-<p>As a creator, I wanted to see my social analytics in one place instead of moving between platforms.</p>
-<h3>From prototype to a deployed product</h3>
-<p>I took the project from sample-data screens to a public dashboard that retrieves my YouTube and TikTok analytics through Windsor.ai. It includes a combined overview, individual platform pages, separate charts for views, followers and engagement, and published-content tables with links to the original posts.</p>
-<h3>How it works</h3>
-<p>Windsor connects the source platforms to server-side adapters in Next.js. TypeScript defines the shared data structure, and React displays the metrics in a responsive interface styled with Tailwind CSS and custom CSS. Vercel hosts the application; the API key stays on the server.</p>
-<h3>My role &amp; decisions</h3>
-<p>I defined the requirements, directed implementation, reviewed and tested the results, configured the integrations, and deployed the app. Claude Code and Codex supported development. I separated metrics with different units into individual charts and distinguished reporting-period totals from lifetime video views.</p>
-<h3>Reliability work</h3>
-<p>The dashboard source includes nine passing fixture tests for missing daily values, real zeros, reporting-window boundaries, weighted engagement, and partial platform failures. It uses actual prior-period totals when a channel falls to zero views. Codex implemented this revision under my direction.</p>
-<p>The revision shows incomplete channel periods as unavailable and identifies which channels contribute to the overview. This conservative choice needs validation against provider exports to confirm data coverage. </p>
-<h3>Reading the dashboard</h3>
-<p>The date selector controls period metrics and charts. Post rankings show lifetime views, so a video's total can exceed the selected period's views. Followers represent summed platform counts, which can include the same person on multiple platforms.</p>
-<h3>Current scope</h3>
-<p>YouTube and TikTok are connected. Instagram is pending and shows an empty state. Requests are cached for an hour, with freshness dependent on Windsor and the source platforms. The Growth Coach is a scripted demo. This is a working personal product that I’m continuing to develop.</p>
-</div>
-</section>
-<section class="case" id="health-bot">
-<h2>MedlinePlus Health Bot</h2><div>
-<p class="project-status">Coursework prototype · Python, Streamlit, ChromaDB, LLM APIs</p>
-<h3>What I built</h3><p>I extended an earlier homework app into a chatbot over <strong>1,013 MedlinePlus summaries</strong>. ChromaDB retrieves documents using embeddings; the model drafts an answer with numbered citations and optionally reviews and revises it. The interface includes conversation history, retrieved sources, and controls for retrieval count and temperature.</p>
-<h3>Evaluation and findings</h3><p>The experiment contains <strong>420 responses across 7 configurations, 20 questions, and 3 runs</strong>. I compared retrieval, reflection, temperature, and prompt length and recorded model-call counts. Under model assisted grading, the no retrieval variant scored 88.33% versus 60.0% for the baseline. The answers were not independently human graded; these exploratory results do not establish clinical accuracy or that retrieval improved quality.</p>
-<h3>Completed work and current scope</h3><p>The repository includes the application, evaluation notebook, question set, saved responses, grading audit, results summary, and original report. Running the chatbot requires an authorized NRP API token. This educational prototype provides general information, not diagnosis. Codex supported repository preparation and documentation.</p>
-<a href="https://github.com/builtbyPat05/medlineplus-health-bot">Explore the code and evaluation</a>
-</div></section>
-<section class="case" id="raised">
-<h2>Raised apparel</h2>
-<div>
-<h3>From concept to production</h3>
-<p>I helped build the brand from the ground up, communicated with overseas manufacturers, and produced a tech pack of nine pages to explain the product and quality I wanted.</p>
-<h3>Getting the details right</h3>
-<p>The work combined product direction, manufacturer communication, workflow management, and marketing. AI supported the process along the way.</p>
-<h3>The outcome</h3>
-<p>Our 50-unit launch sold out within days, generating $3,000+ in revenue. Bringing an idea through production and into customers’ hands is one of the accomplishments I’m most proud of.</p>
-<a href="https://raisedofficial.co/">Visit Raised <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M6 18 18 6M6 6h12v12"/>
-</svg>
-</a>
-</div>
-</section>
-<section class="case">
-<h2>Student Performance Prediction</h2>
-<div>
-<p>I rebuilt this study using 395 mathematics records from UCI. I reserved 79 test rows before four-fold cross-validation, fitted preprocessing inside each fold, and compared a mean baseline, linear regression, Ridge, and regularized SGD.</p>
-<p>Ridge achieved 4.15 test RMSE against 4.55 for the mean baseline, measured on a 0–20 grade scale. The selected configuration had 4.26 mean validation RMSE. I excluded prior-period grades and cumulative absences to examine a harder prediction task.</p>
-<figure class="project-preview"><img src="assets/model-comparison.png" width="1980" height="810" alt="Model comparison. Ridge test RMSE 4.15 grade points and mean baseline 4.55." loading="lazy"><figcaption>Training-only selection followed by evaluation on 79 reserved records.</figcaption></figure>
-<p>Test R² was 0.16. The remaining error, small test sample, and two-school historical population limit the result. Questionnaire timing also needs verification for prospective use. The notebook records dataset attribution, split settings, fold results, predictions, and package versions.</p>
-<p>This replaces my earlier synthetic productivity study after its source data became unavailable. The revised notebook was implemented and evaluated with Codex assistance.</p>
-<a href="https://github.com/builtbyPat05/student-productivity-prediction">Explore the notebook <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M6 18 18 6M6 6h12v12"/>
-</svg>
-</a>
-</div>
-</section>
-
+<section class="case" id="creator-dashboard"><h2>PatsMemoir Creator Analytics</h2><div><p class="project-status">TypeScript · Next.js · React · Windsor.ai</p><figure class="project-preview"><img src="assets/creator-dashboard.png" alt="Dashboard with YouTube and TikTok analytics." loading="lazy"><figcaption>Deployed dashboard · November 2026 snapshot.</figcaption></figure><ul class="project-highlights"><li>Integrated <strong>YouTube and TikTok</strong> analytics into one deployed dashboard with <strong>7- and 30-day</strong> reporting.</li><li>Built server-side API adapters with a <strong>1-hour cache</strong>, shared TypeScript types, and view-weighted engagement.</li><li>Covered missing data, zero activity, reporting boundaries, and partial failures with <strong>9 fixture tests</strong>.</li><li>Defined requirements, configured integrations, and deployed with AI coding assistance; incomplete periods are flagged and Instagram is pending.</li></ul><a href="https://creator-dashboard-roan.vercel.app/">Open dashboard</a> · <a href="https://github.com/builtbyPat05/patsmemoir-creator-analytics">View code</a></div></section>
+<section class="case" id="health-bot"><h2>MedlinePlus Health Bot</h2><div><p class="project-status">Python · Streamlit · ChromaDB · LLM APIs</p><figure class="project-preview"><img src="health-bot-results.png" alt="Assisted rubric accuracy: no retrieval 88.33%, brief prompt 65%, baseline 60%, no reflection 48.33%." loading="lazy"><figcaption>Saved evaluation results; model assisted grading, not independent human review.</figcaption></figure><ul class="project-highlights"><li>Built a chatbot over <strong>1,013 MedlinePlus summaries</strong> with vector retrieval, numbered citations, and conversation history.</li><li>Added optional draft review and revision, plus controls for retrieval count and temperature.</li><li>Evaluated <strong>420 responses across 7 settings, 20 questions, and 3 runs</strong>; recorded responses, grading decisions, and model calls.</li><li>Measured <strong>88.33% without retrieval vs. 60.0% baseline</strong> under the assisted rubric; the result does not establish clinical accuracy or a retrieval benefit.</li><li>Published code, notebook, report, and evaluation records. Running the educational prototype requires an authorized NRP token.</li></ul><a href="https://github.com/builtbyPat05/medlineplus-health-bot">Explore code and results</a></div></section>
+<section class="case" id="student-performance"><h2>Student Performance Prediction</h2><div><p class="project-status">Python · Scikit-learn · Pandas</p><figure class="project-preview"><img src="assets/model-comparison.png" alt="Ridge test RMSE 4.15 grade points compared with mean baseline 4.55." loading="lazy"><figcaption>Model selection used training data; final scores use 79 reserved records.</figcaption></figure><ul class="project-highlights"><li>Modeled <strong>395 UCI student records</strong>; excluded prior grades and absences to examine a harder prediction task.</li><li>Reserved <strong>79 test records</strong> before comparing <strong>19 configurations</strong> with <strong>4-fold cross-validation</strong> and preprocessing fitted within each fold.</li><li>Reduced test <strong>RMSE from 4.55 to 4.15 grade points</strong> using Ridge regression on a 0–20 scale.</li><li>Documented data provenance and limitations: <strong>test R² 0.16</strong>, a small holdout, and two historical schools. Implementation and evaluation used Codex assistance.</li></ul><a href="https://github.com/builtbyPat05/student-productivity-prediction">Explore the notebook</a></div></section>
+<section class="case" id="raised"><h2>Raised apparel</h2><div><p class="project-status">Product development · Shopify · Marketing</p><figure class="project-preview"><img src="raised-storefront.jpg" alt="Raised storefront showing apparel campaign photography." loading="lazy"><figcaption>Current Raised storefront and apparel campaign.</figcaption></figure><ul class="project-highlights"><li>Helped take the brand from concept through manufacturing to a <strong>50-unit launch that sold out within days</strong>, generating <strong>$3,000+</strong>.</li><li>Compared offers from <strong>10+ overseas manufacturers</strong> and coordinated a <strong>nine-page tech pack</strong> and samples.</li><li>Customized a Shopify storefront and managed campaigns reaching <strong>100+ SMS and 70+ email subscribers</strong>.</li><li>Combined product direction, supplier communication, and influencer and social marketing to bring the launch to customers.</li></ul><a href="https://raisedofficial.co/">Visit Raised</a></div></section>
 <footer>
 <a href="Patrick-Taylor-Resume.pdf" target="_blank" rel="noopener">View résumé (PDF) <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M6 18 18 6M6 6h12v12"/>
